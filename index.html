@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل الترويج الاحترافي | معرض إيفان</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-base: #020617;
+            --card-bg: rgba(15, 23, 42, 0.6);
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+            --gold-accent: #d4af37;
+            --tiktok-accent: #00f2fe;
+            --ig-accent: #e1306c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(212, 175, 55, 0.05), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(0, 242, 254, 0.05), transparent 25%);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* الهيدر */
+        .header {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .header-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--gold-accent);
+            border-radius: 30px;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header p {
+            color: var(--text-sub);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* شبكة المنصات */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        /* البطاقات التعليمية */
+        .platform-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-glass);
+            border-radius: 24px;
+            padding: 2.5rem;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .platform-card.tiktok:hover { border-color: rgba(0, 242, 254, 0.4); transform: translateY(-5px); }
+        .platform-card.instagram:hover { border-color: rgba(225, 48, 108, 0.4); transform: translateY(-5px); }
+
+        .platform-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .tiktok .icon-box { color: var(--tiktok-accent); box-shadow: inset 0 0 20px rgba(0, 242, 254, 0.1); }
+        .instagram .icon-box { color: var(--ig-accent); box-shadow: inset 0 0 20px rgba(225, 48, 108, 0.1); }
+        
+        .icon-box svg { width: 30px; height: 30px; }
+
+        .platform-header h2 { font-size: 1.8rem; font-weight: 800; }
+
+        /* خطوات الإعداد */
+        .step-list { list-style: none; }
+        
+        .step-item {
+            display: flex;
+            gap: 1.2rem;
+            margin-bottom: 1.8rem;
+        }
+        .step-item:last-child { margin-bottom: 0; }
+
+        .step-number {
+            width: 35px;
+            height: 35px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+
+        .tiktok .step-number { color: var(--tiktok-accent); border: 1px solid rgba(0, 242, 254, 0.3); }
+        .instagram .step-number { color: var(--ig-accent); border: 1px solid rgba(225, 48, 108, 0.3); }
+
+        .step-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .step-content p {
+            font-size: 0.95rem;
+            color: var(--text-sub);
+        }
+
+        .highlight-box {
+            background: rgba(255,255,255,0.03);
+            border-radius: 8px;
+            padding: 10px 15px;
+            margin-top: 10px;
+            border-right: 3px solid;
+        }
+        .tiktok .highlight-box { border-color: var(--tiktok-accent); }
+        .instagram .highlight-box { border-color: var(--ig-accent); }
+
+        .highlight-text { color: #fff; font-weight: 700; }
+
+        /* قسم النصائح الذهبية */
+        .tips-section {
+            background: linear-gradient(145deg, rgba(212, 175, 55, 0.1), rgba(15, 23, 42, 0.6));
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 24px;
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .tips-section h2 {
+            font-size: 2rem;
+            color: var(--gold-accent);
+            margin-bottom: 2rem;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .tip-card {
+            background: rgba(0,0,0,0.2);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.03);
+        }
+
+        .tip-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .tip-card h4 { font-size: 1.2rem; margin-bottom: 0.5rem; color: #fff; }
+        .tip-card p { font-size: 0.9rem; color: var(--text-sub); }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .grid { grid-template-columns: 1fr; }
+            .header h1 { font-size: 2.2rem; }
+            .platform-card { padding: 1.5rem; }
+            .tips-section { padding: 2rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <header class="header">
+            <div class="header-badge">إدارة الإعلانات - قسم الترويج</div>
+            <h1>خطة ترويج المقطع العام</h1>
+            <p>الدليل الشامل لأفضل إعدادات الترويج على منصات التواصل الاجتماعي لضمان وصول المقطع لأكبر شريحة مهتمة في دهوك والمناطق المستهدفة.</p>
+        </header>
+
+        <div class="grid">
+            
+            <!-- إعدادات تيك توك -->
+            <div class="platform-card tiktok">
+                <div class="platform-header">
+                    <div class="icon-box">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 15.68a6.34 6.34 0 0011.14 4.15c.61-.82.95-1.82.95-2.85V8.56a8.27 8.27 0 004.91 1.6v-3.37a5.27 5.27 0 01-2.41-.1z"/></svg>
+                    </div>
+                    <h2>إعدادات TikTok</h2>
+                </div>
+
+                <ul class="step-list">
+                    <li class="step-item">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>تحديد الهدف (Goal)</h3>
+                            <p>تيك توك يعتمد على الانتشار السريع. اختر الهدف الذي يناسب المقطع العام.</p>
+                            <div class="highlight-box">
+                                <span class="highlight-text">الخيار الأفضل:</span> "المزيد من المشاهدات" (لرفع البراند) أو "المزيد من زيارات الملف الشخصي" (لجلب متابعين).
+                            </div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>الجمهور المستهدف (Audience)</h3>
+                            <p>لا تترك الخيار "تلقائي". قم بتخصيص الجمهور كالتالي:</p>
+                            <div class="highlight-box">
+                                • <span class="highlight-text">الموقع:</span> دهوك (Duhok) ومحيطها.<br>
+                                • <span class="highlight-text">العمر:</span> 18 - 45 سنة (القدرة الشرائية).<br>
+                                • <span class="highlight-text">الاهتمامات:</span> ديكور المنزل، الأثاث، التسوق، نمط الحياة الفاخر.
+                            </div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>الميزانية والمدة (Budget & Duration)</h3>
+                            <p>خوارزمية تيك توك تحتاج أياماً لتتعلم من هو جمهورك الحقيقي. الباقات القصيرة جداً لا تنفع.</p>
+                            <div class="highlight-box">
+                                <span class="highlight-text">الباقة الذهبية:</span> 15$ إلى 20$ يومياً.<br>
+                                <span class="highlight-text">المدة المثالية:</span> 5 إلى 7 أيام متواصلة.<br>
+                                <span class="highlight-text">الإجمالي المتوقع:</span> 75$ - 140$ للحملة.
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- إعدادات إنستغرام -->
+            <div class="platform-card instagram">
+                <div class="platform-header">
+                    <div class="icon-box">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                    </div>
+                    <h2>إعدادات Instagram</h2>
+                </div>
+
+                <ul class="step-list">
+                    <li class="step-item">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>تحديد الهدف (Goal)</h3>
+                            <p>إنستغرام يجلب عملاء أكثر جدية ومستعدين للشراء.</p>
+                            <div class="highlight-box">
+                                <span class="highlight-text">الخيار الأفضل:</span> "المزيد من الرسائل" (More Messages) لربطهم بالواتساب مباشرة، أو "زيارات الملف الشخصي".
+                            </div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>الجمهور المستهدف (Audience)</h3>
+                            <p>ابنِ جمهورك الخاص ولا تعتمد على التلقائي لتجنب الحسابات الوهمية.</p>
+                            <div class="highlight-box">
+                                • <span class="highlight-text">الموقع:</span> دهوك، زاخو، (أو أربيل إذا كان التوصيل متاحاً).<br>
+                                • <span class="highlight-text">العمر:</span> 22 - 50 سنة (الأعمار الأكبر في إنستغرام هي التي تشتري الأثاث).<br>
+                                • <span class="highlight-text">الاهتمامات:</span> التصميم الداخلي، الأثاث الفاخر، العقارات.
+                            </div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>الميزانية والمدة (Budget & Duration)</h3>
+                            <p>إنستغرام يفضل الاستمرارية، الحملة الناجحة تحتاج وقت لتصل للشخص المناسب.</p>
+                            <div class="highlight-box">
+                                <span class="highlight-text">الباقة الذهبية:</span> 10$ إلى 15$ يومياً.<br>
+                                <span class="highlight-text">المدة المثالية:</span> 6 إلى 7 أيام.<br>
+                                <span class="highlight-text">الإجمالي المتوقع:</span> 60$ - 105$ للحملة.
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- النصائح الذهبية -->
+        <div class="tips-section">
+            <h2>النصائح الذهبية (The Secret Sauce)</h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">⏳</div>
+                    <h4>قاعدة الـ 48 ساعة</h4>
+                    <p>الخوارزمية (في كلا المنصتين) تحتاج إلى 48 ساعة لتفهم من هو المهتم حقاً. لا تقم بإيقاف الإعلان أو تعديله في أول يومين حتى لو كانت النتائج بطيئة.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🧲</div>
+                    <h4>قوة الهوك (Hook)</h4>
+                    <p>الترويج يوصل الفيديو للناس، ولكن "الثواني الثلاث الأولى" هي التي تجعلهم يكملون المشاهدة. تأكد أن المقطع يبدأ بحركة قوية كما اتفقنا في خطة أيوب.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">💬</div>
+                    <h4>التفاعل السريع</h4>
+                    <p>أثناء فترة الترويج، يجب الرد على التعليقات والرسائل فوراً. هذا يعطي إشارة للخوارزمية أن الحساب نشط جداً، فيقوم بتخفيض تكلفة الإعلان لك.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
